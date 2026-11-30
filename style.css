@@ -97,3 +97,23 @@ h2{
 #dalej {
     margin-left: auto;
 }
+
+.sekcja select {
+    background: #1a1d27;
+    color: #ffffff;
+    border: 2px solid #2a2e3d;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 1.3rem;
+}
+
+.sekcja .opcje + select {
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+}
+
+.sekcja select:focus {
+    outline: none;
+    border-color: #4f8cff;
+}
