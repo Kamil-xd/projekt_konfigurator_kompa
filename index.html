@@ -34,7 +34,6 @@
         <option value="o3" data-cena="573">Gigabyte CLASS Chassis</option>
     </select>
 </div>
-
 <div id="plyta_container" class="sekcja">
     <h2 class="tytul-sekcji">Wybierz płytę główną</h2>
     <div class="opcje">
@@ -61,7 +60,6 @@
         <option value="p3" data-cena="2117">Płyta główna PC Asus ROG STRIX X870E-E GAMING WIFI</option>
     </select>
 </div>
-
 <div id="procesor_container" class="sekcja">
     <h2 class="tytul-sekcji">Wybierz procesor</h2>
     <div class="opcje">
@@ -88,7 +86,6 @@
         <option value="c3" data-cena="900">Procesor AMD Ryzen 7 5700X</option>
     </select>
 </div>
-
 <div id="karta_container" class="sekcja">
     <h2 class="tytul-sekcji">Wybierz kartę graficzną</h2>
     <div class="opcje">
@@ -115,7 +112,6 @@
         <option value="g3" data-cena="44999">Karta graficzna ASUS ROG Astral GeForce RTX 5090</option>
     </select>
 </div>
-
 <div id="zasilacz_container" class="sekcja">
     <h2 class="tytul-sekcji">Wybierz zasilacz</h2>
     <div class="opcje">
@@ -142,7 +138,6 @@
         <option value="z3" data-cena="1100">Zasilacz Be Quiet! Dark Power 14 1200W</option>
     </select>
 </div>
-
 <div id="ram_container" class="sekcja">
     <h2 class="tytul-sekcji">Wybierz pamięć RAM</h2>
     <div class="opcje">
@@ -169,7 +164,6 @@
         <option value="r3" data-cena="26000">Pamięć RAM Kingston FURY Renegade RGB DDR5 96GB</option>
     </select>
 </div>
-
 <div id="dysk_container" class="sekcja">
     <h2 class="tytul-sekcji">Wybierz dysk</h2>
     <div class="opcje">
@@ -196,7 +190,6 @@
         <option value="d3" data-cena="1500">Lexar NM790 2TB M.2</option>
     </select>
 </div>
-
 <div id="chlodzenie_container" class="sekcja">
     <h2 class="tytul-sekcji">Wybierz chłodzenie</h2>
     <div class="opcje">
@@ -223,17 +216,23 @@
         <option value="ch3" data-cena="400">Nzxt Kraken Plus 240 RGB Czarny</option>
     </select>
 </div>
+<div id="podsumowanie_container" class="sekcja">
+    <h2 class="tytul-sekcji">Podsumowanie</h2>
 
+    <div class="panel">
+        <h3 class="podtytul">Twój zestaw</h3>
+        <ul id="lista"></ul>
+        <p id="cena_calkowita">Cena całkowita: 0 zł</p>
+    </div>
+</div>
 <div id="nawigacja">
     <button id="wstecz" type="button">Wstecz</button>
     <button id="dalej" type="button">Dalej</button>
 </div>
-
-
 <script>
 $(function () {
-    var nr = 0;
-    var sekcje = $('.sekcja');
+    let nr = 0;
+    let sekcje = $('.sekcja');
 
     function pokaz() {
         sekcje.hide();
@@ -252,7 +251,24 @@ $(function () {
         pokaz();
     });
 
+function przelicz() {
+    let suma = 0;
+    $('#lista').empty();
+
+    $('.wybor :selected').each(function () {
+        if (this.value === '') return;
+
+        suma += Number(this.dataset.cena);
+        $('#lista').append($('<li>').text(this.text));
+    });
+
+    $('#cena_calkowita').text('Cena całkowita: ' + suma + ' zł');
+}
+    $('.wybor').change(przelicz);
+
+
     pokaz();
+    przelicz();
 });
 </script>
 </body>

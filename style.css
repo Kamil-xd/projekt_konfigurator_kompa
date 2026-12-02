@@ -27,7 +27,6 @@ body{
     display: flex;
     flex-direction: column;
     gap: 14px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 
@@ -116,4 +115,38 @@ h2{
 .sekcja select:focus {
     outline: none;
     border-color: #4f8cff;
+}
+
+.karta.wybrana {
+    border-color: #4f8cff;
+    box-shadow: 0 0 0 2px #4f8cff, 0 8px 24px rgba(79, 140, 255, 0.35);
+}
+
+.panel {
+    background: #1a1d27;
+    border: 1px solid #2a2e3d;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    color: #ffffff;
+    font-size: 1.3rem;
+}
+
+.podtytul {
+    color: #4f8cff;
+    font-size: 1.8rem;
+    margin: 0 0 14px 0;
+}
+
+#lista {
+    margin: 0 0 14px 0;
+    padding-left: 24px;
+    line-height: 1.7;
+}
+
+#cena_calkowita {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #4f8cff;
+    margin: 0;
 }
