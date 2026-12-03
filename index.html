@@ -241,10 +241,11 @@
     <div class="panel">
         <h3 class="podtytul">Budżet</h3>
         <label>Twój budżet zł:
-            <input type="text" placeholder="np. 10000">
+            <input type="text" id="budzet" placeholder="np. 10000">
         </label>
         <p id="ostrzezenie"></p>
     </div>
+    <button id="reset" type="button">Resetuj konfigurację</button>
 </div>
 <div id="nawigacja">
     <button id="wstecz" type="button">Wstecz</button>
@@ -289,14 +290,24 @@ function przelicz() {
     $('#ostrzezenie').text('');
     if (budzet != '') {
         if (isNaN(budzet)) {
-            $('#ostrzezenie').text('Budżet musi być liczbą');
+            $('#ostrzezenie').text('Budżet musi być liczbą').css('color', 'red');
         } else if (suma > Number(budzet)) {
-            $('#ostrzezenie').text('Przekroczono budżet');
+            $('#ostrzezenie').text('Przekroczono budżet').css('color', 'red');
         } else {
-            $('#ostrzezenie').text('Wszystko w porządku');
+            $('#ostrzezenie').text('W budżecie się mieścisz').css('color', 'green');
         }
     }
 }
+    $('#reset').click(function () {
+        $('.wybor').prop('selectedIndex', 0);
+        $('#raty').prop('selectedIndex', 0);
+        $('.dodatek').prop('checked', false);
+        $('#budzet').val('');
+        nr = 0;
+        pokaz();
+        przelicz();
+    });
+
     $('.wybor').change(przelicz);
     $('.dodatek').change(przelicz);
     $('#raty').change(przelicz);
