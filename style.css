@@ -29,7 +29,6 @@ body{
     gap: 14px;
 }
 
-
 .karta > div {
     background: #ffffff;
     border: 3px solid transparent;
@@ -38,7 +37,6 @@ body{
     overflow: hidden;
     transition: border-color 0.2s ease;
 }
-
 
 .karta img {
     display: block;
@@ -115,11 +113,6 @@ h2{
 .sekcja select:focus {
     outline: none;
     border-color: #4f8cff;
-}
-
-.karta.wybrana {
-    border-color: #4f8cff;
-    box-shadow: 0 0 0 2px #4f8cff, 0 8px 24px rgba(79, 140, 255, 0.35);
 }
 
 .panel {
