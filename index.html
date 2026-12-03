@@ -238,6 +238,13 @@
             <select id="raty"><option value="1">1</option><option value="6">6</option><option value="12">12</option><option value="24">24</option></select></label>
         <p id="rata_miesieczna">Rata miesięczna: 0.00 zł</p>
     </div>
+    <div class="panel">
+        <h3 class="podtytul">Budżet</h3>
+        <label>Twój budżet zł:
+            <input type="text" placeholder="np. 10000">
+        </label>
+        <p id="ostrzezenie"></p>
+    </div>
 </div>
 <div id="nawigacja">
     <button id="wstecz" type="button">Wstecz</button>
@@ -247,50 +254,53 @@
 $(function () {
     let nr = 0;
     let sekcje = $('.sekcja');
-
     function pokaz() {
         sekcje.hide();
         sekcje.eq(nr).show();
         $('#wstecz').toggle(nr > 0);
         $('#dalej').toggle(nr < sekcje.length - 1);
     }
-
     $('#dalej').click(function () {
         nr++;
         pokaz();
     });
-
     $('#wstecz').click(function () {
         nr--;
         pokaz();
     });
-
 function przelicz() {
     let suma = 0;
     $('#lista').empty();
-
     $('.wybor :selected').each(function () {
         if (this.value === '') return;
-
         suma += Number(this.dataset.cena);
         $('#lista').append($('<li>').text(this.text));
     });
-
     $('.dodatek:checked').each(function () {
             let cena = Number($(this).attr('data-cena'));
             suma = suma + cena;
             $('#lista').append('<li>' + $(this).val() + '</li>');
         });
-
     $('#cena_calkowita').text('Cena całkowita: ' + suma + ' zł');
-
     let raty = Number($('#raty').val());
     let rata = suma / raty;
     $('#rata_miesieczna').text('Rata miesięczna: ' + rata.toFixed(2) + ' zł');
+    let budzet = $('#budzet').val();
+    $('#ostrzezenie').text('');
+    if (budzet != '') {
+        if (isNaN(budzet)) {
+            $('#ostrzezenie').text('Budżet musi być liczbą');
+        } else if (suma > Number(budzet)) {
+            $('#ostrzezenie').text('Przekroczono budżet');
+        } else {
+            $('#ostrzezenie').text('Wszystko w porządku');
+        }
+    }
 }
     $('.wybor').change(przelicz);
     $('.dodatek').change(przelicz);
     $('#raty').change(przelicz);
+    $('#budzet').keyup(przelicz);
 
 
     pokaz();
