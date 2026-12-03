@@ -220,7 +220,7 @@
     <h2 class="tytul-sekcji">Podsumowanie</h2>
         <div class="panel">
         <h3 class="podtytul">Dodatki</h3>
-        <label class="dodatek-label"><input type="checkbox" class="dodatek" data-cena="900" value="Monitor 27&quot; 144Hz"> Monitor 27" 144Hz 900zł</label>
+        <label class="dodatek-label"><input type="checkbox" class="dodatek" data-cena="900" value="Monitor 27 cali 144Hz"> Monitor 27 cali 144Hz 900zł</label>
         <label class="dodatek-label"><input type="checkbox" class="dodatek" data-cena="250" value="Klawiatura mechaniczna"> Klawiatura mechaniczna 250zł</label>
         <label class="dodatek-label"><input type="checkbox" class="dodatek" data-cena="150" value="Mysz gamingowa"> Mysz gamingowa 150zł</label>
         <label class="dodatek-label"><input type="checkbox" class="dodatek" data-cena="300" value="Słuchawki z mikrofonem"> Słuchawki z mikrofonem 300zł</label>
@@ -276,9 +276,21 @@ function przelicz() {
         $('#lista').append($('<li>').text(this.text));
     });
 
+    $('.dodatek:checked').each(function () {
+            let cena = Number($(this).attr('data-cena'));
+            suma = suma + cena;
+            $('#lista').append('<li>' + $(this).val() + '</li>');
+        });
+
     $('#cena_calkowita').text('Cena całkowita: ' + suma + ' zł');
+
+    let raty = Number($('#raty').val());
+    let rata = suma / raty;
+    $('#rata_miesieczna').text('Rata miesięczna: ' + rata.toFixed(2) + ' zł');
 }
     $('.wybor').change(przelicz);
+    $('.dodatek').change(przelicz);
+    $('#raty').change(przelicz);
 
 
     pokaz();
